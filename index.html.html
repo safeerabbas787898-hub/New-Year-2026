@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stepping into 2026 🤍</title>
+
+<style>
+:root{
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+}
+
+*{box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  color:var(--text);
+  background:black;
+}
+
+/* 🌌 Live Galaxy */
+body::before{
+  content:'';
+  position:absolute;
+  inset:-60%;
+  background:
+    radial-gradient(circle at 20% 30%, #6366f1, transparent 40%),
+    radial-gradient(circle at 80% 70%, #22d3ee, transparent 40%),
+    radial-gradient(circle at 50% 50%, #020617, #000);
+  animation: drift 50s linear infinite;
+}
+
+@keyframes drift{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+/* Center */
+.container{
+  position:relative;
+  z-index:5;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.card{
+  padding:42px;
+  border-radius:30px;
+  background:rgba(2,6,23,.6);
+  backdrop-filter:blur(12px);
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+  max-width:420px;
+}
+
+h1{font-size:2.2rem;margin:0}
+p{color:var(--muted);line-height:1.7}
+
+#countdown{
+  margin-top:22px;
+  padding:16px;
+  font-size:1.4rem;
+  border-radius:18px;
+  background:rgba(255,255,255,.08);
+}
+
+/* 🎆 Canvas */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:3;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎹 Piano Music (starts at midnight) -->
+<audio id="piano" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/14/audio_8c2d75a5b5.mp3" type="audio/mp3">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+  <div class="card">
+    <h1 id="title">Stepping into 2026</h1>
+    <p id="message">Together, with calm hearts and steady love.</p>
+    <div id="countdown">Loading…</div>
+  </div>
+</div>
+
+<script>
+// 🕛 Countdown
+const year = new Date().getFullYear() + 1;
+const target = new Date(`January 1, ${year} 00:00:00`).getTime();
+
+const cd = document.getElementById("countdown");
+const title = document.getElementById("title");
+const msg = document.getElementById("message");
+const canvas = document.getElementById("fireworks");
+const piano = document.getElementById("piano");
+
+const ctx = canvas.getContext("2d");
+
+function resize(){
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+window.onresize = resize;
+
+setInterval(()=>{
+  const now = Date.now();
+  const diff = target - now;
+
+  if(diff <= 0){
+    cd.style.display="none";
+    title.innerText="Happy New Year, Momo 🤍";
+    msg.innerHTML=
+      "Not chasing perfect days.<br>" +
+      "Not making loud promises.<br><br>" +
+      "<strong>Just choosing you — again.</strong><br><br>" +
+      "<span style='font-size:.9rem;'>— Asjad</span>";
+
+    piano.play();
+    startFireworksText("MOMO");
+    return;
+  }
+
+  const d=Math.floor(diff/(1000*60*60*24));
+  const h=Math.floor((diff/(1000*60*60))%24);
+  const m=Math.floor((diff/(1000*60))%60);
+  const s=Math.floor((diff/1000)%60);
+  cd.innerText=`${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+// 🎆 Fireworks spelling MOMO
+function startFireworksText(text){
+  canvas.style.display="block";
+  ctx.font="bold 120px Poppins";
+  ctx.textAlign="center";
+  ctx.textBaseline="middle";
+
+  setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=`hsl(${Math.random()*360},80%,60%)`;
+    ctx.fillText(text, canvas.width/2, canvas.height/2);
+  },700);
+}
+</script>
+
+</body>
+</html> 
